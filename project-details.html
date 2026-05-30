@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - Mosh Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .thumbnail-img {
+            transition: all 0.3s ease;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        .thumbnail-img.active {
+            border-color: #1f2937;
+            opacity: 1;
+        }
+        
+        .gallery-container {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .image-zoom-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+            width: fit-content;
+            max-width: 100%;
+            overflow: auto;
+        }
+        
+        .zoomed-image {
+            display: block;
+            transition: transform 0.2s ease;
+            cursor: default;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .zoom-controls-wrapper {
+            position: relative;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .zoom-controls-overlay {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 12px;
+            border-radius: 50px;
+            backdrop-filter: blur(8px);
+        }
+        
+        .zoom-controls-overlay button {
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f2937;
+        }
+        
+        .zoom-controls-overlay button:hover {
+            background: #e5e7eb;
+            transform: scale(1.05);
+        }
+        
+        .zoom-level-badge {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-family: monospace;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+        }
+        
+        .fullscreen-modal .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-modal .fullscreen-image-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            background: #000;
+        }
+        
+        .fullscreen-image {
+            display: block;
+            transition: transform 0.2s ease;
+            max-width: none;
+            max-height: none;
+        }
+        
+        .fullscreen-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: rgba(0,0,0,0.7);
+            padding: 12px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            z-index: 1002;
+        }
+        
+        .fullscreen-controls button {
+            background: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .thumbnails-scroll {
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+        
+        .thumbnails-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .thumbnails-scroll::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        
+        .thumbnails-scroll::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+            border-radius: 10px;
+        }
+        
+        .detail-card {
+            transition: all 0.3s ease;
+        }
+        .detail-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                MOSH<span class="text-gray-400">DESIGN</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-gray-900 transition">HOME</a>
+                <a href="about.html" class="text-gray-700 hover:text-gray-900 transition">ABOUT US</a>
+                <a href="portfolio.html" class="text-gray-700 hover:text-gray-900 transition">OUR PORTFOLIO</a>
+                <a href="contact.html" class="text-gray-700 hover:text-gray-900 transition">CONTACT US</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col space-y-3 px-6 py-4">
+                <a href="index.html" class="text-gray-700 hover:text-gray-900 py-2">HOME</a>
+                <a href="about.html" class="text-gray-700 hover:text-gray-900 py-2">ABOUT US</a>
+                <a href="portfolio.html" class="text-gray-700 hover:text-gray-900 py-2">OUR PORTFOLIO</a>
+                <a href="contact.html" class="text-gray-700 hover:text-gray-900 py-2">CONTACT US</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Fullscreen Modal -->
+    <div id="fullscreen-modal" class="fullscreen-modal">
+        <div class="close-btn" onclick="closeFullscreenModal()">&times;</div>
+        <div class="fullscreen-image-wrapper" id="fullscreen-wrapper">
+            <img id="fullscreen-image" class="fullscreen-image" src="">
+        </div>
+        <div class="fullscreen-controls">
+            <button onclick="fullscreenZoomOut()"><i class="fas fa-search-minus"></i></button>
+            <span id="fullscreen-zoom-level" class="zoom-level-badge">100%</span>
+            <button onclick="fullscreenZoomIn()"><i class="fas fa-search-plus"></i></button>
+            <button onclick="fullscreenResetZoom()"><i class="fas fa-sync-alt"></i></button>
+        </div>
+    </div>
+
+    <!-- Project Details Section -->
+    <section class="pt-32 pb-20">
+        <div class="container mx-auto px-6">
+            <div id="project-content">
+                <div class="text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-gray-800"></div>
+                    <p class="mt-4 text-gray-600">Loading project details...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-6 bg-gray-950 text-gray-500 text-center text-sm">
+        <p>© 2026 Mosh Design. All rights reserved. Powered by OB Technologies</p>
+    </footer>
+
+    <script>
+        const API_URL = '';
+        
+        let currentZoom = 1;
+        let maxZoom = 3;
+        let minZoom = 0.5;
+        
+        let currentProjectImages = [];
+        let currentImageIndex = 0;
+        
+        let fullscreenZoom = 1;
+        let fullscreenMaxZoom = 3;
+        let fullscreenMinZoom = 0.5;
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+        
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        function zoomIn() {
+            if (currentZoom < maxZoom) {
+                currentZoom = Math.min(currentZoom + 0.25, maxZoom);
+                applyZoom();
+            }
+        }
+        
+        function zoomOut() {
+            if (currentZoom > minZoom) {
+                currentZoom = Math.max(currentZoom - 0.25, minZoom);
+                applyZoom();
+            }
+        }
+        
+        function resetZoom() {
+            currentZoom = 1;
+            applyZoom();
+        }
+        
+        function applyZoom() {
+            const img = document.getElementById('zoomed-main-image');
+            if (img) {
+                img.style.transform = `scale(${currentZoom})`;
+                img.style.transformOrigin = 'top left';
+            }
+            updateZoomLevelDisplay();
+        }
+        
+        function updateZoomLevelDisplay() {
+            const zoomLevel = document.getElementById('main-zoom-level');
+            if (zoomLevel) {
+                zoomLevel.textContent = `${Math.round(currentZoom * 100)}%`;
+            }
+        }
+        
+        function openFullscreenModal(imageSrc) {
+            const modal = document.getElementById('fullscreen-modal');
+            const modalImg = document.getElementById('fullscreen-image');
+            fullscreenZoom = 1;
+            modalImg.src = imageSrc;
+            modalImg.style.transform = `scale(1)`;
+            modalImg.style.transformOrigin = 'top left';
+            updateFullscreenZoomLevel();
+            modal.style.display = 'block';
+        }
+        
+        function closeFullscreenModal() {
+            const modal = document.getElementById('fullscreen-modal');
+            modal.style.display = 'none';
+            fullscreenResetZoom();
+        }
+        
+        function fullscreenZoomIn() {
+            if (fullscreenZoom < fullscreenMaxZoom) {
+                fullscreenZoom = Math.min(fullscreenZoom + 0.25, fullscreenMaxZoom);
+                applyFullscreenZoom();
+                updateFullscreenZoomLevel();
+            }
+        }
+        
+        function fullscreenZoomOut() {
+            if (fullscreenZoom > fullscreenMinZoom) {
+                fullscreenZoom = Math.max(fullscreenZoom - 0.25, fullscreenMinZoom);
+                applyFullscreenZoom();
+                updateFullscreenZoomLevel();
+            }
+        }
+        
+        function fullscreenResetZoom() {
+            fullscreenZoom = 1;
+            applyFullscreenZoom();
+            updateFullscreenZoomLevel();
+        }
+        
+        function applyFullscreenZoom() {
+            const img = document.getElementById('fullscreen-image');
+            if (img) {
+                img.style.transform = `scale(${fullscreenZoom})`;
+                img.style.transformOrigin = 'top left';
+            }
+        }
+        
+        function updateFullscreenZoomLevel() {
+            const zoomLevel = document.getElementById('fullscreen-zoom-level');
+            if (zoomLevel) {
+                zoomLevel.textContent = `${Math.round(fullscreenZoom * 100)}%`;
+            }
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('fullscreen-modal');
+            if (modal.style.display === 'block') {
+                if (e.key === 'Escape') closeFullscreenModal();
+            }
+        });
+        
+        async function loadProjectDetails() {
+            if (!projectId) {
+                document.getElementById('project-content').innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-red-500">No project ID specified</p>
+                        <a href="portfolio.html" class="mt-4 inline-block px-6 py-3 bg-gray-800 text-white rounded-lg">Back to Portfolio</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/projects/${projectId}`);
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    currentProjectImages = data.data.images;
+                    displayProjectDetails(data.data);
+                } else {
+                    throw new Error('Project not found');
+                }
+            } catch (error) {
+                console.error('Error loading project:', error);
+                document.getElementById('project-content').innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-red-500">Project not found</p>
+                        <a href="portfolio.html" class="mt-4 inline-block px-6 py-3 bg-gray-800 text-white rounded-lg">Back to Portfolio</a>
+                    </div>
+                `;
+            }
+        }
+        
+        function getStatusBadge(status) {
+            if (status === 'Completed') {
+                return '<span class="text-green-600"><i class="fas fa-check-circle mr-1"></i> Completed</span>';
+            } else if (status === 'Ongoing') {
+                return '<span class="text-blue-600"><i class="fas fa-spinner fa-pulse mr-1"></i> Ongoing</span>';
+            } else if (status === 'Upcoming') {
+                return '<span class="text-yellow-600"><i class="fas fa-calendar-alt mr-1"></i> Upcoming</span>';
+            }
+            return status || 'Not specified';
+        }
+        
+        function displayProjectDetails(project) {
+            const container = document.getElementById('project-content');
+            
+            const imagesHtml = project.images.map((img, idx) => `
+                <div class="thumbnail-img flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-gray-800' : 'border-transparent'}" data-img-index="${idx}">
+                    <img src="${img}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+            
+            container.innerHTML = `
+                <div class="max-w-6xl mx-auto">
+                    <a href="portfolio.html" class="inline-flex items-center text-gray-600 hover:text-gray-900 mb-6 transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
+                    </a>
+                    
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">${project.title}</h1>
+                    <p class="text-gray-500 mb-6"><i class="fas fa-map-marker-alt mr-2"></i>${project.location}</p>
+                    
+                    <div class="zoom-controls-wrapper">
+                        <div class="gallery-container">
+                            <div class="image-zoom-wrapper">
+                                <img id="zoomed-main-image" src="${project.images[0]}" alt="${project.title}" class="zoomed-image">
+                            </div>
+                        </div>
+                        <div class="zoom-controls-overlay">
+                            <button onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+                            <span id="main-zoom-level" class="zoom-level-badge">100%</span>
+                            <button onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
+                            <button onclick="resetZoom()"><i class="fas fa-sync-alt"></i></button>
+                            <button onclick="openFullscreenModal('${project.images[0]}')"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="thumbnails-scroll flex gap-3 pb-4 mb-8 mt-6">
+                        ${imagesHtml}
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Left Column - Description & Features -->
+                        <div>
+                            <div class="bg-white rounded-lg p-6 shadow-sm border mb-6">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                                    <i class="fas fa-file-alt text-gray-600"></i> Project Description
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    ${project.description || 'No description available for this project.'}
+                                </p>
+                            </div>
+                            
+                            ${project.features ? `
+                            <div class="bg-white rounded-lg p-6 shadow-sm border">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                                    <i class="fas fa-star text-yellow-500"></i> Key Features
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">${project.features}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <!-- Right Column - Project Details -->
+                        <div class="bg-gray-50 rounded-lg p-6 shadow-sm border">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                                <i class="fas fa-info-circle text-gray-600"></i> Project Details
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-user w-5"></i> Client:</span>
+                                    <span class="text-gray-800 font-medium">${project.clientName || 'Confidential'}</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-calendar w-5"></i> Year:</span>
+                                    <span class="text-gray-800 font-medium">${project.year || 'Not specified'}</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-arrows-alt w-5"></i> Area:</span>
+                                    <span class="text-gray-800 font-medium">${project.area || 'Not specified'}</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-tag w-5"></i> Category:</span>
+                                    <span class="text-gray-800 font-medium">${project.category || 'Architecture'}</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-chart-line w-5"></i> Status:</span>
+                                    <span class="font-medium">${getStatusBadge(project.status)}</span>
+                                </div>
+                                ${project.duration ? `
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-hourglass-half w-5"></i> Duration:</span>
+                                    <span class="text-gray-800 font-medium">${project.duration}</span>
+                                </div>
+                                ` : ''}
+                                ${project.projectType ? `
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-building w-5"></i> Project Type:</span>
+                                    <span class="text-gray-800 font-medium">${project.projectType}</span>
+                                </div>
+                                ` : ''}
+                                ${project.teamMembers ? `
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <span class="text-gray-500"><i class="fas fa-users w-5"></i> Team Members:</span>
+                                    <span class="text-gray-800 font-medium">${project.teamMembers}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Thumbnail click handlers
+            const thumbnails = document.querySelectorAll('.thumbnail-img');
+            thumbnails.forEach((thumb, idx) => {
+                thumb.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentImageIndex = idx;
+                    currentZoom = 1;
+                    
+                    const newImg = document.getElementById('zoomed-main-image');
+                    newImg.style.opacity = '0';
+                    setTimeout(() => {
+                        newImg.src = project.images[idx];
+                        newImg.style.opacity = '1';
+                        applyZoom();
+                    }, 200);
+                    
+                    thumbnails.forEach(t => t.classList.remove('border-gray-800', 'active'));
+                    thumbnails.forEach(t => t.classList.add('border-transparent'));
+                    thumb.classList.remove('border-transparent');
+                    thumb.classList.add('border-gray-800', 'active');
+                    
+                    const fullscreenBtn = document.querySelector('.zoom-controls-overlay button:last-child');
+                    if (fullscreenBtn) {
+                        fullscreenBtn.setAttribute('onclick', `openFullscreenModal('${project.images[idx]}')`);
+                    }
+                });
+            });
+        }
+        
+        loadProjectDetails();
+    </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+/* ==================== CUSTOM KEYFRAME ANIMATIONS ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes scrollClients {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==================== HERO SLIDE TRANSITIONS ==================== */
+.hero-slide {
+    transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+.hero-slide:not(.active) {
+    opacity: 0;
+    z-index: 0;
+}
+
+/* ==================== CLIENTS SECTION ==================== */
+.clients-slider {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.clients-track {
+    display: flex;
+    gap: 1.5rem;
+    width: fit-content;
+    animation: scrollClients 25s linear infinite;
+}
+
+.clients-slider:hover .clients-track {
+    animation-play-state: paused;
+}
+
+/* Client Cards */
+.client-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.client-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.client-logo {
+    transition: all 0.3s ease;
+}
+
+/* Hide scrollbar for clients */
+.clients-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==================== PORTFOLIO SECTION ==================== */
+.portfolio-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* ==================== HERO DOTS ==================== */
+.hero-dot {
+    transition: all 0.3s ease;
+}
+
+.hero-dot.active {
+    background-color: white;
+    width: 24px;
+}
+
+/* ==================== SERVICE CARDS ==================== */
+.service-card {
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==================== IMAGE ZOOM EFFECT ==================== */
+.group:hover .group-hover\:scale-110 {
+    transform: scale(1.1);
+}
+
+/* ==================== ABOUT SLIDESHOW ==================== */
+#about-slide-img {
+    transition: opacity 0.5s ease-in-out;
+}
+
+#about-dots button {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#about-dots button:hover {
+    background-color: white;
+    transform: scale(1.2);
+}
+
+#about-prev, #about-next {
+    transition: all 0.3s ease;
+}
+
+#about-prev:hover, #about-next:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .clients-track {
+        gap: 1rem;
+        animation-duration: 20s;
+    }
+    
+    .client-card {
+        width: 140px;
+        height: 100px;
+    }
+    
+    .client-card img {
+        max-height: 30px;
+    }
+    
+    .client-card i {
+        font-size: 20px;
+    }
+    
+    .client-card span:first-of-type {
+        font-size: 11px;
+    }
+    
+    .client-card span:last-of-type {
+        font-size: 10px;
+    }
+    
+    .hero-dot.active {
+        width: 20px;
+    }
+}
+
+/* ==================== MOBILE MENU ==================== */
+@media (max-width: 768px) {
+    #mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* ==================== CONTACT FORM ==================== */
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    ring: 2px solid #4b5563;
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-in forwards;
+}
+
+.animate-scroll {
+    animation: scroll 20s linear infinite;
+}

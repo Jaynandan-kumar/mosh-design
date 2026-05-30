@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Mosh Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .highlight-text {
+            background: linear-gradient(120deg, #1e3a5f 0%, #2d3748 100%);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateX(5px);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card .stat-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .stat-card .stat-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .stat-card .stat-content {
+            position: relative;
+            z-index: 1;
+        }
+        .value-card {
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .bold-text {
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        .italic-text {
+            font-style: italic;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                MOSH<span class="text-gray-400">DESIGN</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-gray-900 transition">HOME</a>
+                <a href="about.html" class="text-gray-900 font-semibold transition">ABOUT US</a>
+                <a href="portfolio.html" class="text-gray-700 hover:text-gray-900 transition">OUR PORTFOLIO</a>
+                <a href="contact.html" class="text-gray-700 hover:text-gray-900 transition">CONTACT US</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col space-y-3 px-6 py-4">
+                <a href="index.html" class="text-gray-700 hover:text-gray-900 py-2">HOME</a>
+                <a href="about.html" class="text-gray-900 font-semibold py-2">ABOUT US</a>
+                <a href="portfolio.html" class="text-gray-700 hover:text-gray-900 py-2">OUR PORTFOLIO</a>
+                <a href="contact.html" class="text-gray-700 hover:text-gray-900 py-2">CONTACT US</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <div class="absolute top-0 left-0 w-72 h-72 bg-gray-800 rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-gray-800 rounded-full filter blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">About <span class="text-gray-600">Mosh Design</span></h1>
+                <div class="w-20 h-1 bg-gray-400 mx-auto"></div>
+                <p class="text-gray-500 mt-4 text-lg italic">Design. Build. Decorate.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Side - Text Content -->
+                <div>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        We aim to offer complete solutions to our clients, from <span class="highlight-text">designing</span> to 
+                        <span class="highlight-text">building</span> to <span class="highlight-text">decorating</span>.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        At Mosh, we value aesthetics with the foundation of <span class="bold-text">functionality</span>, <span class="bold-text">efficiency</span>, right materials 
+                        and a balance of <span class="bold-text">time & cost</span>, that enables us to create an architecture of value.
+                    </p>
+                    
+                    <!-- Services List with Icons - Colored -->
+                    <div class="space-y-3">
+                        <div class="service-card flex items-center gap-3 p-2 rounded-lg" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-left: 4px solid #667eea;">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                                <i class="fas fa-drafting-compass text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Master Planning</span>
+                        </div>
+                        <div class="service-card flex items-center gap-3 p-2 rounded-lg" style="background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%); border-left: 4px solid #f5576c;">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                                <i class="fas fa-building text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Architecture</span>
+                        </div>
+                        <div class="service-card flex items-center gap-3 p-2 rounded-lg" style="background: linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%); border-left: 4px solid #4facfe;">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <i class="fas fa-tasks text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Project Management</span>
+                        </div>
+                        <div class="service-card flex items-center gap-3 p-2 rounded-lg" style="background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%); border-left: 4px solid #43e97b;">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                                <i class="fas fa-palette text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Interior Design</span>
+                        </div>
+                        <div class="service-card flex items-center gap-3 p-2 rounded-lg" style="background: linear-gradient(135deg, #fa709a15 0%, #fee14015 100%); border-left: 4px solid #fa709a;">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                                <i class="fas fa-couch text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-semibold">Interior Decor</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Mission & Vision -->
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg" style="background: linear-gradient(135deg, #1e3a5f, #0f2b4d);">
+                                <h3 class="font-semibold text-white mb-2 flex items-center gap-2">
+                                    <i class="fas fa-bullseye text-white text-sm"></i> Our Mission
+                                </h3>
+                                <p class="text-gray-200 text-sm">To create inspiring spaces that blend functionality with timeless aesthetics.</p>
+                            </div>
+                            <div class="p-4 rounded-lg" style="background: linear-gradient(135deg, #2d3748, #1a202c);">
+                                <h3 class="font-semibold text-white mb-2 flex items-center gap-2">
+                                    <i class="fas fa-eye text-white text-sm"></i> Our Vision
+                                </h3>
+                                <p class="text-gray-200 text-sm">To be a leading architectural studio known for innovation and excellence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Image Section -->
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.pexels.com/photos/2760242/pexels-photo-2760242.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="About Mosh Design" 
+                             class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Stats Cards with Background Images -->
+                    <div class="grid grid-cols-3 gap-3 mt-6">
+                        <!-- Years Experience Card -->
+                        <div class="stat-card rounded-xl p-3 text-center shadow-md overflow-hidden relative" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <div class="stat-bg">
+                                <img src="https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" class="w-full h-full object-cover opacity-30">
+                            </div>
+                            <div class="stat-content relative">
+                                <p class="text-3xl font-bold text-white">10+</p>
+                                <p class="text-xs text-white/90 font-semibold">Years Experience</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Projects Completed Card -->
+                        <div class="stat-card rounded-xl p-3 text-center shadow-md overflow-hidden relative" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <div class="stat-bg">
+                                <img src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" class="w-full h-full object-cover opacity-30">
+                            </div>
+                            <div class="stat-content relative">
+                                <p class="text-3xl font-bold text-white">150+</p>
+                                <p class="text-xs text-white/90 font-semibold">Projects Completed</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Happy Clients Card -->
+                        <div class="stat-card rounded-xl p-3 text-center shadow-md overflow-hidden relative" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <div class="stat-bg">
+                                <img src="https://images.pexels.com/photos/4164418/pexels-photo-4164418.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" class="w-full h-full object-cover opacity-30">
+                            </div>
+                            <div class="stat-content relative">
+                                <p class="text-3xl font-bold text-white">50+</p>
+                                <p class="text-xs text-white/90 font-semibold">Happy Clients</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-5 -right-5 w-24 h-24 bg-gray-300 rounded-full opacity-30 -z-10"></div>
+                    <div class="absolute -bottom-5 -left-5 w-32 h-32 bg-gray-400 rounded-full opacity-20 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section with Colors -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Our <span class="text-gray-600">Core Values</span></h2>
+                <div class="w-20 h-1 bg-gray-400 mx-auto"></div>
+                <p class="text-gray-500 mt-3 italic">The principles that guide our work</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Innovation -->
+                <div class="value-card text-center p-6 rounded-xl shadow-md" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-bottom: 3px solid #667eea;">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Innovation</h3>
+                    <p class="text-gray-600">Pushing boundaries with creative design solutions</p>
+                </div>
+                
+                <!-- Quality -->
+                <div class="value-card text-center p-6 rounded-xl shadow-md" style="background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%); border-bottom: 3px solid #f5576c;">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-gem text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Quality</h3>
+                    <p class="text-gray-600">Uncompromising attention to every detail</p>
+                </div>
+                
+                <!-- Integrity -->
+                <div class="value-card text-center p-6 rounded-xl shadow-md" style="background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%); border-bottom: 3px solid #43e97b;">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Integrity</h3>
+                    <p class="text-gray-600">Honest and transparent client relationships</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-6 bg-gray-950 text-gray-500 text-center text-sm">
+        <p>© 2026 Mosh Design. All rights reserved. Powered by OB Technologies</p>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
